@@ -43,8 +43,13 @@ void solution(std::string file) {
 
 	// Part 2
 
-	//std::cout << "Part 2: " <<  << "\n";
-	//Utils::copy();
+	result = 1;
+	for (int i = idCountsSorted.size() - 1; i > idCountsSorted.size() - 4; i--) {
+		result *= idCountsSorted[i].first;
+	}
+
+	std::cout << "Part 2: " << result << "\n";
+	Utils::copy(result);
 }
 
 int main() {
