@@ -20,9 +20,26 @@ void solution(std::string file) {
 	}
 
 	// Part 1
+	std::unordered_map<int, int> idCounts;
 
-	std::cout << "Part 1: " <<  << "\n";
-	Utils::copy();
+	for (int i = 0; i < lines.size(); i++) {
+		int id = std::stoi(lines[i]);
+		idCounts[id]++;
+	}
+
+	std::vector<std::pair<int, int>> idCountsSorted;
+	for (auto idCount : idCounts) {
+		idCountsSorted.push_back(idCount);
+	}
+	std::sort(idCountsSorted.begin(), idCountsSorted.end(),
+		[](std::pair<int, int> a, std::pair<int, int> b) {
+			return a.second > b.second;
+		});
+
+	long long result = idCountsSorted[0].first * idCountsSorted[1].first * idCountsSorted[2].first;
+
+	std::cout << "Part 1: " << result << "\n";
+	Utils::copy(result);
 
 	// Part 2
 
