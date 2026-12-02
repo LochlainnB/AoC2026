@@ -43,9 +43,29 @@ void solution(std::string file) {
 	Utils::copy(position);
 
 	// Part 2
+	position = 0;
 
-	//std::cout << "Part 2: " <<  << "\n";
-	//Utils::copy();
+	std::unordered_map<int, int> remainingInstructions;
+	for (char instruction : rawInput) {
+		remainingInstructions[colorToOffset[instruction]]++;
+	}
+
+	for (int i = 0; i < rawInput.size(); i++) {
+		int targetOffset;
+		for (int offsetOffset = 0; offsetOffset > -6; offsetOffset--) {
+			targetOffset = (position + 6 + offsetOffset) % 6;
+			if (remainingInstructions[targetOffset] > 0) {
+				remainingInstructions[targetOffset]--;
+				offsetOffset = -6;
+			}
+		}
+		int toMove = targetOffset - position % 6;
+		if (toMove <= 0) toMove += 6;
+		position += toMove;
+	}
+
+	std::cout << "Part 2: " << position << "\n";
+	Utils::copy(position);
 }
 
 int main() {
