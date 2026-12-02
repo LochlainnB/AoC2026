@@ -20,9 +20,27 @@ void solution(std::string file) {
 	}
 
 	// Part 1
+	std::unordered_map<char, int> colorToOffset = {
+		{ 'r', 0 },
+		{ 'o', 1 },
+		{ 'y', 2 },
+		{ 'g', 3 },
+		{ 'b', 4 },
+		{ 'v', 5 },
+	};
 
-	std::cout << "Part 1: " <<  << "\n";
-	Utils::copy();
+	int position = 0;
+
+	for (char instruction : rawInput) {
+		int currentOffset = position % 6;
+		int targetOffset = colorToOffset[instruction];
+		int toMove = targetOffset - currentOffset;
+		if (toMove <= 0) toMove += 6;
+		position += toMove;
+	}
+
+	std::cout << "Part 1: " << position << "\n";
+	Utils::copy(position);
 
 	// Part 2
 
