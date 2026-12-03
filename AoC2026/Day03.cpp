@@ -33,9 +33,26 @@ void solution(std::string file) {
 	Utils::copy(squares);
 
 	// Part 2
+	squares = 0;
 
-	//std::cout << "Part 2: " <<  << "\n";
-	//Utils::copy();
+	for (int y = 0; y < lines.size(); y++) {
+		for (int x = 0; x < lines[y].size(); x++) {
+			if (lines[y][x] == '#') {
+				for (int offset = 1; y + offset < lines.size(); offset++) {
+					for (int yComp = 0; yComp < offset; yComp++) {
+						int xComp = offset - yComp;
+						if (x - yComp < 0 || x + xComp > lines[y].size()) continue;
+						if (lines[y + xComp][x - yComp] == '#' && lines[y + yComp][x + xComp] == '#' && lines[y + offset][x + xComp - yComp] == '#') {
+							squares++;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	std::cout << "Part 2: " << squares << "\n";
+	Utils::copy(squares);
 }
 
 int main() {
