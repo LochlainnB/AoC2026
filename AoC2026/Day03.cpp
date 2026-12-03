@@ -13,16 +13,24 @@ void solution(std::string file) {
 	std::string rawInput = Utils::loadFile(file);
 	// Use lines for 1D vector
 	std::vector<std::string> lines = Utils::split(rawInput, "\n");
-	// Use input for 2D vector
-	std::vector<std::vector<std::string>> input;
-	for (int i = 0; i < lines.size(); i++) {
-		input.push_back(Utils::split(lines[i], " "));
-	}
 
 	// Part 1
+	int squares = 0;
 
-	std::cout << "Part 1: " <<  << "\n";
-	Utils::copy();
+	for (int y = 0; y < lines.size(); y++) {
+		for (int x = 0; x < lines[y].size(); x++) {
+			if (lines[y][x] == '#') {
+				for (int offset = 1; y + offset < lines.size() && x + offset < lines[y].size(); offset++) {
+					if (lines[y + offset][x] == '#' && lines[y][x + offset] == '#' && lines[y + offset][x + offset] == '#') {
+						squares++;
+					}
+				}
+			}
+		}
+	}
+
+	std::cout << "Part 1: " << squares << "\n";
+	Utils::copy(squares);
 
 	// Part 2
 
