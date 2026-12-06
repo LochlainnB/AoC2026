@@ -12,17 +12,36 @@
 void solution(std::string file) {
 	std::string rawInput = Utils::loadFile(file);
 	// Use lines for 1D vector
-	std::vector<std::string> lines = Utils::split(rawInput, "\n");
-	// Use input for 2D vector
-	std::vector<std::vector<std::string>> input;
-	for (int i = 0; i < lines.size(); i++) {
-		input.push_back(Utils::split(lines[i], " "));
-	}
+	std::vector<std::string> barcodes = Utils::split(rawInput, "\n");
 
 	// Part 1
+	int totalInstructions = 0;
 
-	std::cout << "Part 1: " <<  << "\n";
-	Utils::copy();
+	for (std::string barcode : barcodes) {
+		for (int numInstructions = 1; numInstructions <= barcode.size(); numInstructions++) {
+			std::string instructions(numInstructions, '?');
+			bool valid = true;
+			for (int i = 0; i < barcode.size(); i++) {
+				char& curInstruction = instructions[i % numInstructions];
+				if (curInstruction == '?') {
+					// Unset, ok to write
+					curInstruction = barcode[i];
+				}
+				else if (curInstruction != barcode[i] && barcode[i] != '?') {
+					// Mismatch, invalid num instructions
+					valid = false;
+				}
+			}
+
+			if (valid) {
+				totalInstructions += numInstructions;
+				numInstructions = barcode.size();
+			}
+		}
+	}
+
+	std::cout << "Part 1: " << totalInstructions << "\n";
+	Utils::copy(totalInstructions);
 
 	// Part 2
 
